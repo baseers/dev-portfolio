@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Developer Portfolio & Digital Showcase featuring terminal CLI, project gallery, skills matrix, and interactive live components.">
+    <title>Baseer | Senior Full-Stack & AI Engineer</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Canvas background for interactive dynamic particles -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="glass-header">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                <span class="logo-prompt">&gt;</span> baseer<span class="cursor-blink">_</span>
+            </a>
+            
+            <nav class="nav-links">
+                <a href="#about" class="nav-link"><i class="fa-solid fa-user-astronaut"></i> About</a>
+                <a href="#terminal" class="nav-link"><i class="fa-solid fa-terminal"></i> Terminal</a>
+                <a href="#skills" class="nav-link"><i class="fa-solid fa-code"></i> Skills</a>
+                <a href="#projects" class="nav-link"><i class="fa-solid fa-cubes"></i> Projects</a>
+                <a href="#contact" class="nav-link btn-contact"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" title="Toggle Theme Accent">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-content">
+                <div class="badge-pill">
+                    <span class="status-dot online"></span> Available for New System Architecture & AI Projects
+                </div>
+                
+                <h1 class="hero-title">
+                    Building <span class="text-gradient">Intelligent Systems</span> & High-Scale Web Architecture
+                </h1>
+                
+                <p class="hero-subtitle">
+                    Senior Software Engineer specializing in scalable full-stack applications, AI agent integration, cloud infrastructure, and modern browser experiences.
+                </p>
+
+                <div class="hero-cta-group">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fa-solid fa-rocket"></i> Explore Projects
+                    </a>
+                    <a href="#terminal" class="btn btn-glass">
+                        <i class="fa-solid fa-terminal"></i> Launch CLI Sandbox
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="8">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Years Experience</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="45">0</span><span class="stat-plus">+</span>
+                        <span class="stat-label">Production Repos</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number" data-target="99">0</span><span class="stat-plus">.9%</span>
+                        <span class="stat-label">System Uptime</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Terminal CLI Section -->
+        <section id="terminal" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;interactive_cli /&gt;</span>
+                <h2 class="section-title">Developer Terminal</h2>
+                <p class="section-desc">Type commands to explore resume, run scripts, query system info, or trigger easter eggs.</p>
+            </div>
+
+            <div class="terminal-window glass-card">
+                <div class="terminal-header">
+                    <div class="terminal-buttons">
+                        <span class="btn-dot close"></span>
+                        <span class="btn-dot minimize"></span>
+                        <span class="btn-dot maximize"></span>
+                    </div>
+                    <div class="terminal-title">baseer@antigravity-dev ~ bash</div>
+                    <div class="terminal-actions">
+                        <span class="terminal-badge"><i class="fa-solid fa-bolt"></i> v2.4.0</span>
+                    </div>
+                </div>
+                
+                <div class="terminal-body" id="terminal-output">
+                    <div class="terminal-line welcome-msg">
+                        <span class="text-accent">Antigravity OS [Version 2.4.0-release]</span><br>
+                        Type <span class="cmd-highlight">'help'</span> to see available commands or click quick action buttons below.
+                    </div>
+                </div>
+
+                <div class="terminal-quick-bar">
+                    <button class="quick-cmd-btn" data-cmd="help"><i class="fa-solid fa-circle-info"></i> help</button>
+                    <button class="quick-cmd-btn" data-cmd="skills"><i class="fa-solid fa-code"></i> skills</button>
+                    <button class="quick-cmd-btn" data-cmd="projects"><i class="fa-solid fa-folder-open"></i> projects</button>
+                    <button class="quick-cmd-btn" data-cmd="contact"><i class="fa-solid fa-envelope"></i> contact</button>
+                    <button class="quick-cmd-btn" data-cmd="clear"><i class="fa-solid fa-trash-can"></i> clear</button>
+                </div>
+
+                <div class="terminal-input-row">
+                    <span class="terminal-prompt">baseer@antigravity:~$</span>
+                    <input type="text" id="terminal-input" placeholder="Type a command (e.g. 'help', 'skills', 'whoami')..." autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack & Skills Matrix -->
+        <section id="skills" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;tech_stack /&gt;</span>
+                <h2 class="section-title">Core Competencies & Stack</h2>
+                <p class="section-desc">Technologies and frameworks powering modern cloud native and web applications.</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category-card glass-card">
+                    <div class="card-icon"><i class="fa-brands fa-react"></i></div>
+                    <h3>Frontend & Engineering</h3>
+                    <p class="card-sub">Crafting fast, accessible, and reactive user interfaces.</p>
+                    <div class="tags-container">
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">React / Next.js</span>
+                        <span class="skill-tag">Vanilla JS / ES6+</span>
+                        <span class="skill-tag">HTML5 / Modern CSS</span>
+                        <span class="skill-tag">Tailwind / Glassmorphism</span>
+                        <span class="skill-tag">WebSockets / Canvas</span>
+                    </div>
+                </div>
+
+                <div class="skill-category-card glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-server"></i></div>
+                    <h3>Backend & Systems</h3>
+                    <p class="card-sub">Designing robust APIs, distributed microservices, and databases.</p>
+                    <div class="tags-container">
+                        <span class="skill-tag">Node.js / Express</span>
+                        <span class="skill-tag">Python / FastAPI</span>
+                        <span class="skill-tag">Go (Golang)</span>
+                        <span class="skill-tag">PostgreSQL / SQL</span>
+                        <span class="skill-tag">Redis / Caching</span>
+                        <span class="skill-tag">REST & GraphQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category-card glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>AI & Cloud Infrastructure</h3>
+                    <p class="card-sub">Deploying machine learning workflows and automated cloud pipelines.</p>
+                    <div class="tags-container">
+                        <span class="skill-tag">Google Cloud (GCP)</span>
+                        <span class="skill-tag">Docker / Kubernetes</span>
+                        <span class="skill-tag">Gemini API / LLMs</span>
+                        <span class="skill-tag">CI/CD Pipelines</span>
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Showcase Section -->
+        <section id="projects" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;featured_work /&gt;</span>
+                <h2 class="section-title">Highlighted Projects</h2>
+                <p class="section-desc">A selection of recent applications, tools, and open-source contributions.</p>
+            </div>
+
+            <!-- Project Filters -->
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+                <button class="filter-btn" data-filter="ai">AI / ML</button>
+                <button class="filter-btn" data-filter="cloud">Cloud & DevOps</button>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card glass-card" data-category="ai">
+                    <div class="project-preview gradient-1">
+                        <div class="preview-badge"><i class="fa-solid fa-star"></i> Featured</div>
+                        <i class="fa-solid fa-network-wired project-icon-bg"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag-pill">AI / LLM</span>
+                            <span class="tag-pill">Python</span>
+                            <span class="tag-pill">GCP</span>
+                        </div>
+                        <h3>Antigravity Agentic Studio</h3>
+                        <p>Autonomous AI multi-agent orchestration framework for automated software architecture, code analysis, and test verification.</p>
+                        <div class="project-footer">
+                            <button class="btn-link view-modal-btn" data-id="p1">
+                                View Case Study <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <div class="repo-meta">
+                                <span><i class="fa-regular fa-star"></i> 142</span>
+                                <span><i class="fa-solid fa-code-fork"></i> 28</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card glass-card" data-category="fullstack">
+                    <div class="project-preview gradient-2">
+                        <i class="fa-solid fa-chart-line project-icon-bg"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag-pill">TypeScript</span>
+                            <span class="tag-pill">React</span>
+                            <span class="tag-pill">WebSockets</span>
+                        </div>
+                        <h3>Nexus Metrics & Live Analytics</h3>
+                        <p>Real-time high-throughput telemetry dashboard handling thousands of events per second with zero-latency visual charting.</p>
+                        <div class="project-footer">
+                            <button class="btn-link view-modal-btn" data-id="p2">
+                                View Case Study <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <div class="repo-meta">
+                                <span><i class="fa-regular fa-star"></i> 89</span>
+                                <span><i class="fa-solid fa-code-fork"></i> 14</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card glass-card" data-category="cloud">
+                    <div class="project-preview gradient-3">
+                        <i class="fa-solid fa-shield-halved project-icon-bg"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-tags">
+                            <span class="tag-pill">Go</span>
+                            <span class="tag-pill">Kubernetes</span>
+                            <span class="tag-pill">Security</span>
+                        </div>
+                        <h3>CloudShield Mesh Inspector</h3>
+                        <p>Automated cloud infrastructure security scanner auditing IAM policies, storage buckets, and zero-trust mesh topologies.</p>
+                        <div class="project-footer">
+                            <button class="btn-link view-modal-btn" data-id="p3">
+                                View Case Study <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                            <div class="repo-meta">
+                                <span><i class="fa-regular fa-star"></i> 210</span>
+                                <span><i class="fa-solid fa-code-fork"></i> 45</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section-container">
+            <div class="section-header">
+                <span class="section-tag">&lt;get_in_touch /&gt;</span>
+                <h2 class="section-title">Let's Connect & Collaborate</h2>
+                <p class="section-desc">Have a project idea, system architecture query, or role opening? Drop a message!</p>
+            </div>
+
+            <div class="contact-wrapper">
+                <div class="contact-info glass-card">
+                    <h3>Contact Information</h3>
+                    <p>I'm always open to discussing new projects, technical challenges, and engineering leadership opportunities.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-item copy-trigger" data-copy="baseers@google.com">
+                            <div class="item-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <span class="item-label">Email</span>
+                                <span class="item-value">baseers@google.com</span>
+                            </div>
+                            <button class="copy-btn" title="Copy Email"><i class="fa-regular fa-copy"></i></button>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="item-icon"><i class="fa-brands fa-github"></i></div>
+                            <div>
+                                <span class="item-label">GitHub Profile</span>
+                                <a href="https://github.com/baseers" target="_blank" class="item-value link">github.com/baseers</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="item-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <span class="item-label">Location</span>
+                                <span class="item-value">San Francisco, CA / Remote</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="contact-form glass-card">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" required placeholder="Jane Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" required placeholder="jane@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" rows="5" required placeholder="Tell me about your project or inquiry..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fa-solid fa-paper-plane"></i> Send Message
+                    </button>
+                    <div id="form-feedback" class="form-feedback"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Modal Popup -->
+    <div id="project-modal" class="modal-overlay">
+        <div class="modal-card glass-card">
+            <button class="modal-close-btn" id="modal-close">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification"></div>
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Baseer. Built with modern HTML5, CSS3, & Vanilla JS. Hosted on GitHub Pages.</p>
+            <div class="footer-links">
+                <a href="#hero"><i class="fa-solid fa-arrow-up"></i> Back to top</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
